@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBVA México - Banca Digital</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #072146 0%, #004481 50%, #1973b8 100%);
+            min-height: 100vh;
+            animation: gradientShift 15s ease infinite;
+            background-size: 400% 400%;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header {
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            animation: slideDown 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #004481, #1973b8);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 2rem;
+            box-shadow: 0 8px 25px rgba(0,68,129,0.4);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .logo:hover .logo-icon {
+            transform: scale(1.1) rotate(-8deg);
+            box-shadow: 0 12px 35px rgba(0,68,129,0.6);
+        }
+
+        .logo-text h1 {
+            color: #004481;
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-text p {
+            color: #5A7184;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .icon-btn {
+            width: 48px;
+            height: 48px;
+            cursor: pointer;
+            fill: #5A7184;
+            padding: 12px;
+            border-radius: 14px;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .icon-btn:hover {
+            background: #F4F8FB;
+            fill: #004481;
+            transform: translateY(-3px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, #004481 0%, #1973b8 100%);
+            border-radius: 28px;
+            padding: 2.5rem;
+            color: white;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 25px 70px rgba(0,68,129,0.5);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            animation: float 10s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(40px, -40px) rotate(180deg); }
+        }
+
+        .balance-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .account-info p:first-child {
+            color: rgba(255,255,255,0.95);
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+        }
+
+        .account-info p:last-child {
+            color: rgba(255,255,255,0.75);
+            font-size: 0.95rem;
+            letter-spacing: 2.5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            fill: rgba(255,255,255,0.35);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.35; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.08); }
+        }
+
+        .balance-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .balance-amount p:first-child {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+            font-weight: 500;
+        }
+
+        .balance-amount h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn {
+            background: rgba(255,255,255,0.25);
+            border: 2px solid rgba(255,255,255,0.35);
+            backdrop-filter: blur(15px);
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn:hover {
+            background: rgba(255,255,255,0.35);
+            transform: scale(1.15);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .toggle-icon {
+            width: 26px;
+            height: 26px;
+            fill: white;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+            overflow: hidden;
+            animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #F4F8FB;
+            background: linear-gradient(to bottom, #FAFBFC, #FFFFFF);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.85rem;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #004481, #1973b8);
+            transform: scaleX(0);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 4px 4px 0 0;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #004481;
+        }
+
+        .tab-btn.active::after {
+            transform: scaleX(1);
+        }
+
+        .tab-btn:not(.active) {
+            color: #5A7184;
+        }
+
+        .tab-btn:not(.active):hover {
+            background: rgba(0,68,129,0.05);
+        }
+
+        .tab-icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .tab-content {
+            padding: 2.5rem;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            padding: 1.75rem;
+            border-radius: 22px;
+            border: 2px solid;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+        }
+
+        .stat-card.income {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-color: #66BB6A;
+        }
+
+        .stat-card.expense {
+            background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+            border-color: #EF5350;
+        }
+
+        .stat-content {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: rotate(15deg) scale(1.15);
+        }
+
+        .income .stat-icon {
+            background: linear-gradient(135deg, #43A047, #66BB6A);
+            box-shadow: 0 8px 25px rgba(67,160,71,0.45);
+        }
+
+        .expense .stat-icon {
+            background: linear-gradient(135deg, #E53935, #EF5350);
+            box-shadow: 0 8px 25px rgba(229,57,53,0.45);
+        }
+
+        .stat-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        .stat-text p:first-child {
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+        }
+
+        .income .stat-text p:first-child { color: #2E7D32; }
+        .expense .stat-text p:first-child { color: #C62828; }
+
+        .stat-text p:last-child {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .income .stat-text p:last-child { color: #1B5E20; }
+        .expense .stat-text p:last-child { color: #B71C1C; }
+
+        .status-card {
+            background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+            border: 2px solid #64B5F6;
+            border-radius: 18px;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .status-header {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            color: #1565C0;
+            font-weight: 600;
+            margin-bottom: 0.85rem;
+            font-size: 1.05rem;
+        }
+
+        .status-text {
+            color: #1976D2;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .quick-actions h3 {
+            font-weight: 700;
+            color: #1A2332;
+            margin-bottom: 1.5rem;
+            font-size: 1.35rem;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 1.15rem;
+            padding: 1.5rem;
+            border: 2px solid;
+            border-radius: 18px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+        }
+
+        .action-btn.mobile {
+            background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+            color: #1565C0;
+            border-color: #64B5F6;
+        }
+
+        .action-btn.services {
+            background: linear-gradient(135deg, #F3E5F5, #E1BEE7);
+            color: #6A1B9A;
+            border-color: #BA68C8;
+        }
+
+        .action-icon {
+            width: 30px;
+            height: 30px;
+            fill: currentColor;
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.75rem;
+            border-bottom: 2px solid #F4F8FB;
+        }
+
+        .form-icon {
+            width: 68px;
+            height: 68px;
+            background: linear-gradient(135deg, #004481, #1973b8);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,68,129,0.35);
+        }
+
+        .form-icon svg {
+            width: 34px;
+            height: 34px;
+            fill: white;
+        }
+
+        .form-text h2 {
+            color: #1A2332;
+            font-size: 1.65rem;
+            font-weight: 700;
+        }
+
+        .form-text p {
+            color: #5A7184;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #1A2332;
+            margin-bottom: 0.85rem;
+            font-size: 1rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1.15rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            fill: #5A7184;
+            pointer-events: none;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1.15rem;
+            border: 2px solid #E5E9F0;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            background: #FAFBFC;
+        }
+
+        .form-input.with-icon {
+            padding-left: 3.5rem;
+        }
+
+        .form-input.currency {
+            padding-left: 2.75rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #004481;
+            box-shadow: 0 0 0 5px rgba(0,68,129,0.12);
+            background: white;
+        }
+
+        .currency-symbol {
+            position: absolute;
+            left: 1.15rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #5A7184;
+            font-weight: 700;
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #004481, #1973b8);
+            color: white;
+            border: none;
+            padding: 1.5rem;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(0,68,129,0.45);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,68,129,0.55);
+        }
+
+        .history-header {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.75rem;
+            border-bottom: 2px solid #F4F8FB;
+        }
+
+        .history-icon {
+            width: 68px;
+            height: 68px;
+            background: linear-gradient(135deg, #6A1B9A, #8E24AA);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(106,27,154,0.35);
+        }
+
+        .history-icon svg {
+            width: 34px;
+            height: 34px;
+            fill: white;
+        }
+
+        .history-text h2 {
+            color: #1A2332;
+            font-size: 1.65rem;
+            font-weight: 700;
+        }
+
+        .history-text p {
+            color: #5A7184;
+            font-size: 1rem;
+        }
+
+        .transactions {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .transaction {
+            background: #FAFBFC;
+            border: 2px solid #E5E9F0;
+            border-radius: 18px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .transaction:hover {
+            border-color: #004481;
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transform: translateX(8px);
+        }
+
+        .transaction-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .transaction-left {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .transaction-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .transaction-icon.income {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            color: #2E7D32;
+        }
+
+        .transaction-icon.expense {
+            background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+            color: #C62828;
+        }
+
+        .transaction-icon svg {
+            width: 26px;
+            height: 26px;
+            fill: currentColor;
+        }
+
+        .transaction-info h4 {
+            font-weight: 600;
+            color: #1A2332;
+            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
+        }
+
+        .transaction-info .date {
+            color: #5A7184;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .transaction-info .recipient {
+            color: #8895A7;
+            font-size: 0.85rem;
+        }
+
+        .transaction-amount {
+            text-align: right;
+        }
+
+        .amount {
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+            font-size: 1.25rem;
+        }
+
+        .amount.income { color: #2E7D32; }
+        .amount.expense { color: #C62828; }
+
+        .balance {
+            color: #8895A7;
+            font-size: 0.9rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #5A7184;
+        }
+
+        .empty-state svg {
+            width: 72px;
+            height: 72px;
+            fill: #C5CFD8;
+            margin: 0 auto 1.25rem;
+        }
+
+        .footer {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            margin-top: 3.5rem;
+            text-align: center;
+            border-radius: 28px 28px 0 0;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.25rem;
+            font-size: 0.95rem;
+            color: #5A7184;
+            flex-wrap: wrap;
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border: 2px solid #81C784;
+            border-radius: 18px;
+            padding: 1.5rem;
+            margin-bottom: 1.75rem;
+            display: none;
+            animation: slideInDown 0.5s ease;
+        }
+
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-header {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            color: #2E7D32;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            font-size: 1.05rem;
+        }
+
+        .success-text {
+            color: #1B5E20;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid, .actions-grid {
+                grid-template-columns: 1fr;
+            }
+            .balance-amount h2 {
+                font-size: 2rem;
+            }
+            .header-content {
+                gap: 1rem;
+            }
+            .logo-text h1 {
+                font-size: 1.4rem;
+            }
+            .logo-text p {
+                font-size: 0.85rem;
+            }
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            .tab-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">B</div>
+                <div class="logo-text">
+                    <h1>BBVA México</h1>
+                    <p>Banca Digital</p>
+                </div>
+            </div>
+            <div class="nav-icons">
+                <svg class="icon-btn" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <svg class="icon-btn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"/></svg>
+                <svg class="icon-btn" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="balance-card">
+            <div class="balance-header">
+                <div class="account-info">
+                    <p>Cuenta Principal</p>
+                    <p>**** **** **** 4587</p>
+                </div>
+                <svg class="card-icon" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <div class="balance-display">
+                <div class="balance-amount">
+                    <p>Saldo disponible</p>
+                    <h2 id="balance-display">$2,000,000.00</h2>
+                </div>
+                <button class="toggle-btn" id="toggle-balance">
+                    <svg class="toggle-icon" viewBox="0 0 24 24" id="eye-icon"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="main-card">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="inicio">
+                    <svg class="tab-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+                    Inicio
+                </button>
+                <button class="tab-btn" data-tab="transferir">
+                    <svg class="tab-icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,21 11,13 3,9 22,2"/></svg>
+                    Transferir
+                </button>
+                <button class="tab-btn" data-tab="historial">
+                    <svg class="tab-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                    Historial
+                </button>
+            </div>
+
+            <div class="tab-content">
+                <div class="tab-panel active" id="inicio">
+                    <div class="stats-grid">
+                        <div class="stat-card income">
+                            <div class="stat-content">
+                                <div class="stat-icon">
+                                    <svg viewBox="0 0 24 24"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17,7 17,17 7,17"/></svg>
+                                </div>
+                                <div class="stat-text">
+                                    <p>Ingresos del mes</p>
+                                    <p id="income-display">$45,230</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card expense">
+                            <div class="stat-content">
+                                <div class="stat-icon">
+                                    <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7,7 17,7 17,17"/></svg>
+                                </div>
+                                <div class="stat-text">
+                                    <p>Gastos del mes</p>
+                                    <p id="expense-display">$78,420</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="status-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                            Estado del sistema
+                        </div>
+                        <p class="status-text">Todas las transacciones se guardan automáticamente y permanecen disponibles</p>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3>Accesos rápidos</h3>
+                        <div class="actions-grid">
+                            <button class="action-btn mobile">
+                                <svg class="action-icon" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                                Recargar móvil
+                            </button>
+                            <button class="action-btn services">
+                                <svg class="action-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+                                Pagar servicios
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-panel" id="transferir">
+                    <div id="success-msg" class="success-message">
+                        <div class="success-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+                            Transferencia exitosa
+                        </div>
+                        <p class="success-text" id="success-text"></p>
+                    </div>
+
+                    <div class="form-header">
+                        <div class="form-icon">
+                            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,21 11,13 3,9 22,2"/></svg>
+                        </div>
+                        <div class="form-text">
+                            <h2>Nueva Transferencia</h2>
+                            <p>Envía dinero de forma segura</p>
+                        </div>
+                    </div>
+
+                    <form id="transfer-form">
+                        <div class="form-group">
+                            <label>Nombre del beneficiario</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <input type="text" class="form-input with-icon" id="recipient" placeholder="Ingresa el nombre completo" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Cuenta CLABE</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                                <input type="text" class="form-input with-icon" id="clabe" placeholder="18 dígitos" maxlength="18" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Monto a transferir</label>
+                            <div class="input-wrapper">
+                                <span class="currency-symbol">$</span>
+                                <input type="number" class="form-input currency" id="amount" placeholder="0.00" step="0.01" min="0.01" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Concepto (opcional)</label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                <input type="text" class="form-input with-icon" id="concept" placeholder="Motivo de la transferencia">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Realizar Transferencia</button>
+                    </form>
+                </div>
+
+                <div class="tab-panel" id="historial">
+                    <div class="history-header">
+                        <div class="history-icon">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                        </div>
+                        <div class="history-text">
+                            <h2>Historial de Transacciones</h2>
+                            <p>Tus últimas operaciones</p>
+                        </div>
+                    </div>
+
+                    <div class="transactions" id="transactions-list">
+                        <div class="empty-state">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            <p>No hay transacciones aún</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-content">
+                <span>© 2024 BBVA México</span>
+                <span>•</span>
+                <span>Banca Digital Segura</span>
+                <span>•</span>
+                <span>Protegido con SSL</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let balance = 2000000;
+        let income = 45230;
+        let expense = 78420;
+        let balanceVisible = true;
+        let transactions = [];
+        
+        addSampleTransactions();
+        
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('es-MX', {
+                style: 'currency',
+                currency: 'MXN'
+            }).format(amount);
+        }
+        
+        function detectBank(clabe) {
+            const bankCodes = {
+                '002': 'Banamex', '012': 'BBVA México', '014': 'Santander',
+                '019': 'Banjército', '021': 'HSBC', '030': 'Bajío',
+                '032': 'IXE', '036': 'Inbursa', '037': 'Interacciones',
+                '042': 'Mifel', '044': 'Scotiabank', '058': 'BanRegio',
+                '059': 'Invex', '060': 'Bansi', '062': 'Afirme',
+                '072': 'Banorte', '127': 'Azteca', '130': 'Compartamos',
+                '132': 'Multiva', '133': 'Actinver', '134': 'Walmart',
+                '137': 'Bancoppel', '143': 'CIBanco'
+            };
+            
+            const bankCode = clabe.substring(0, 3);
+            return bankCodes[bankCode] || 'Banco desconocido';
+        }
+        
+        function formatAccountNumber(accountNumber) {
+            if (accountNumber.length <= 4) return accountNumber;
+            return '•••• ' + accountNumber.slice(-4);
+        }
+        
+        const toggleBtn = document.getElementById('toggle-balance');
+        const balanceDisplay = document.getElementById('balance-display');
+        const eyeIcon = document.getElementById('eye-icon');
+        
+        toggleBtn.addEventListener('click', () => {
+            balanceVisible = !balanceVisible;
+            if (balanceVisible) {
+                balanceDisplay.textContent = formatCurrency(balance);
+                eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+            } else {
+                balanceDisplay.textContent = '••••••••';
+                eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+            }
+        });
+        
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetTab = btn.dataset.tab;
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabPanels.forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+        
+        const transferForm = document.getElementById('transfer-form');
+        const successMsg = document.getElementById('success-msg');
+        const successText = document.getElementById('success-text');
+        
+        transferForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const recipient = document.getElementById('recipient').value;
+            const clabe = document.getElementById('clabe').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const concept = document.getElementById('concept').value || 'Transferencia';
+        
+            if (clabe.length < 10 || clabe.length > 20) {
+                alert('El número de cuenta debe tener entre 10 y 20 dígitos');
+                return;
+            }
+        
+            if (amount <= 0) {
+                alert('El monto debe ser mayor a $0.00');
+                return;
+            }
+        
+            if (amount > balance) {
+                alert('Saldo insuficiente para realizar la transferencia');
+                return;
+            }
+        
+            balance -= amount;
+            expense += amount;
+            
+            const transaction = {
+                id: Date.now(),
+                type: 'expense',
+                recipient: recipient,
+                accountNumber: clabe,
+                amount: amount,
+                concept: concept,
+                date: new Date().toLocaleDateString('es-MX', { 
+                    day: '2-digit', 
+                    month: 'short', 
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }),
+                balance: balance,
+                bank: detectBank(clabe)
+            };
+            
+            transactions.unshift(transaction);
+            updateUI();
+            renderTransactions();
+            
+            successText.textContent = `Se transfirió ${formatCurrency(amount)} a ${recipient}`;
+            successMsg.classList.add('show');
+            transferForm.reset();
+            
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 5000);
+        });
+        
+        function updateUI() {
+            balanceDisplay.textContent = balanceVisible ? formatCurrency(balance) : '••••••••';
+            document.getElementById('income-display').textContent = formatCurrency(income);
+            document.getElementById('expense-display').textContent = formatCurrency(expense);
+        }
+        
+        function renderTransactions() {
+            const transactionsList = document.getElementById('transactions-list');
+            
+            if (transactions.length === 0) {
+                transactionsList.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        <p>No hay transacciones aún</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            transactionsList.innerHTML = transactions.map(t => `
+                <div class="transaction">
+                    <div class="transaction-content">
+                        <div class="transaction-left">
+                            <div class="transaction-icon ${t.type}">
+                                ${t.type === 'income' 
+                                    ? '<svg viewBox="0 0 24 24"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17,7 17,17 7,17"/></svg>'
+                                    : '<svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7,7 17,7 17,17"/></svg>'
+                                }
+                            </div>
+                            <div class="transaction-info">
+                                <h4>${t.concept}</h4>
+                                <p class="date">${t.date}</p>
+                                <p class="recipient"><strong>${t.recipient}</strong></p>
+                                ${t.accountNumber ? `<p class="recipient">${formatAccountNumber(t.accountNumber)} - ${t.bank}</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="transaction-amount">
+                            <p class="amount ${t.type}">${t.type === 'expense' ? '-' : '+'}${formatCurrency(t.amount)}</p>
+                            <p class="balance">Saldo: ${formatCurrency(t.balance)}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function addSampleTransactions() {
+            const samples = [
+                {
+                    id: Date.now() - 86400000,
+                    type: 'income',
+                    recipient: 'Depósito Nómina',
+                    amount: 25000,
+                    concept: 'Pago de nómina',
+                    date: new Date(Date.now() - 86400000).toLocaleDateString('es-MX', { 
+                        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                    }),
+                    balance: balance
+                },
+                {
+                    id: Date.now() - 172800000,
+                    type: 'expense',
+                    recipient: 'Amazon México',
+                    amount: 1299,
+                    concept: 'Compra en línea',
+                    date: new Date(Date.now() - 172800000).toLocaleDateString('es-MX', { 
+                        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                    }),
+                    balance: balance - 1299
+                },
+                {
+                    id: Date.now() - 259200000,
+                    type: 'expense',
+                    recipient: 'CFE',
+                    amount: 850,
+                    concept: 'Pago de luz',
+                    date: new Date(Date.now() - 259200000).toLocaleDateString('es-MX', { 
+                        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                    }),
+                    balance: balance - 2149
+                }
+            ];
+            
+            transactions = samples;
+            renderTransactions();
+        }
+        
+        const clabeInput = document.getElementById('clabe');
+        clabeInput.addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '').slice(0, 20);
+        });
+        
+        const amountInput = document.getElementById('amount');
+        amountInput.addEventListener('blur', (e) => {
+            if (e.target.value) {
+                e.target.value = parseFloat(e.target.value).toFixed(2);
+            }
+        });
+        
+        updateUI();
+        renderTransactions();
+    </script>
+</body>
+</html>
